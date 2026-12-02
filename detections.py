@@ -27,17 +27,28 @@ def run_cameras_on_trajectory(
     """
     df = pd.read_parquet(traj_path)
 
-    npred = config.N_PREDATORS
-    nprey = config.N_PREY
+    predator_ids = sorted(
+        {int(c.split('_')[0][8:]) for c in df.columns
+             if c.startswith('predator') and c.endswith('_x')}
+             )
+
+    prey_ids = sorted(
+        {int(c.split('_')[0][4:]) for c in df.columns
+             if c.startswith('prey') and c.endswith('_x')}
+             )
+
+    npred = len(predator_ids)
+    nprey = len(prey_ids)
 
     columns = (
-        [f'predator{i}_{axis}' for i in range(npred) for axis in ('x', 'y')]
-        + [f'prey{i}_{axis}' for i in range(nprey) for axis in ('x', 'y')]
-    )
+        [f'predator{i}_{axis}' for i in predator_ids for axis in ('x', 'y')]
+            + [f'prey{i}_{axis}' for i in prey_ids for axis in ('x', 'y')]
+            )
 
     traj_pos = df[columns].to_numpy().reshape(
         len(df), npred + nprey, 2
     )
+
     if traj_pos.ndim != 3 or traj_pos.shape[2] != 2:
         raise ValueError('Expected traj_pos with shape (T+1, N, 2).')
     T1, N, _ = traj_pos.shape
