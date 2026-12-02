@@ -25,17 +25,20 @@ DT = 1.0
 N_REPS = 200
 SEED_BASE = 0
 
-# Coordinates are (xmin, ymin, xmax, ymax). Each prey is assigned one home range.
-# The number of prey is distributed as evenly as possible across these squares.
-N_PREDATORS = 1
-N_PREY = 16
+# Coordinates are (xmin, ymin, xmax, ymax).
+# One square home range per prey individual.
+N_PREDATORS = 4
+N_PREY = 64
 
 PREY_HOME_SIZE = 40.0
+
+N_PER_SIDE = np.sqrt(N_PREY).astype(int)
+assert N_PER_SIDE ** 2 == N_PREY, "N_PREY must be a perfect square."
 
 PREY_HOME_CENTERS = np.linspace(
     PREY_HOME_SIZE / 2,
     BOX_SIZE - PREY_HOME_SIZE / 2,
-    4
+    N_PER_SIDE
 )
 
 PREY_HOME_RANGES = [

@@ -26,9 +26,9 @@ PREDATOR_COLOR = '#8b2026'
 BOTH_COLOR = '#ca9a38'
 
 # Demo-specific camera settings (increase radius to make flashes observable).
-CAMERA_COUNT = 49             # must be a perfect square
+CAMERA_COUNT = 81             # must be a perfect square
 CAMERA_RADIUS = 2.0           # sensing radius in arena units
-CAMERA_IDLE_ALPHA = 0.04
+CAMERA_IDLE_ALPHA = 0.20
 CAMERA_ACTIVE_ALPHA = 0.50
 
 
